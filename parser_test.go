@@ -32,12 +32,12 @@ Not a task line
 	}
 
 	expected := []Task{
-		{State: "x", Username: "alice", Title: "Completed the first task"},
-		{State: " ", Username: "bob", Title: "Work on the second task"},
-		{State: "!", Username: "charlie", Title: "Fix the critical bug"},
-		{State: "?", Username: "dave", Title: "Review the pull request"},
-		{State: "x", Username: "eve", Title: "Deploy to production"},
-		{State: " ", Username: "frank", Title: "Implement new feature"},
+		{State: StateCompleted, Username: "alice", Title: "Completed the first task"},
+		{State: StatePending, Username: "bob", Title: "Work on the second task"},
+		{State: StateUnknown, Username: "charlie", Title: "Fix the critical bug"},
+		{State: StateUnknown, Username: "dave", Title: "Review the pull request"},
+		{State: StateCompleted, Username: "eve", Title: "Deploy to production"},
+		{State: StatePending, Username: "frank", Title: "Implement new feature"},
 	}
 
 	if len(tasks) != len(expected) {
@@ -91,10 +91,10 @@ func TestParseTasksVariousFormats(t *testing.T) {
 	}
 
 	expected := []Task{
-		{State: "x", Username: "user1", Title: "No space after checkbox"},
-		{State: " ", Username: "user2", Title: "Normal format"},
-		{State: "*", Username: "user3", Title: "One space"},
-		{State: "-", Username: "user4", Title: "Tab indentation"},
+		{State: StateCompleted, Username: "user1", Title: "No space after checkbox"},
+		{State: StatePending, Username: "user2", Title: "Normal format"},
+		{State: StateUnknown, Username: "user3", Title: "One space"},
+		{State: StateUnknown, Username: "user4", Title: "Tab indentation"},
 	}
 
 	if len(tasks) != len(expected) {
